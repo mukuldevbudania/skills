@@ -47,14 +47,9 @@ The **smell baseline** sits under the repo's standards. It is twelve code smells
 
 ## Common questions
 
-**It collides with Claude Code's own `/gh-code-review`. What do I do?**
+**Does it collide with Claude Code's own `/code-review`?**
 
-This is the most reported problem with the skill, and it is not fixed. Claude Code ships its own `/gh-code-review`, which does something different: it hunts bugs in the diff, where this one checks spec compliance and repo standards. When you install this library, one of them wins, and which one depends on how you installed:
-
-- **Plugin marketplace.** Every skill gets a `mukuldevbudania-skills:` prefix, and the built-in becomes hard to reach at the unqualified name.
-- **Plain skills install.** The local file wins, and this skill shadows the built-in.
-
-One answer is to remove Claude Code's built-in skills entirely. That saves a lot of context, and the collision stops mattering. The shadowing itself is arguably a Claude Code harness bug (a skill author should be free to name a skill anything), so the other answer is to rename the local copy. `npx skills update` undoes an edit to the frontmatter or a renamed directory. The durable workaround users report is to fork the skill to a new name and drop `gh-code-review` from the managed set. Keep a note of the commit you forked from so you can re-sync by hand.
+Not any more. Claude Code ships a built-in `/code-review` that hunts bugs in the diff, where this skill checks spec compliance and repo standards. Under its old name, `code-review`, the local skill shadowed the built-in. This fork names it `gh-code-review`, so both stay reachable.
 
 **Its sub-agents keep invoking `/gh-code-review` again and spawn more agents.**
 

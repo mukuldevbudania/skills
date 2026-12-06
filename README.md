@@ -11,87 +11,16 @@ Not sure which skill to use? Run `/tell-me`.
 
 ## Installation
 
-### 1. Get the skills
+Everything installs locally from your clone. Nothing is published or fetched from a marketplace.
 
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-```bash
-claude plugin marketplace add mukuldevbudania/skills
-claude plugin install mukuldevbudania-skills@mukuldevbudania
-```
-
-Updates itself by default.
-
-</details>
-
-<details>
-<summary><strong>Codex</strong></summary>
+### 1. Link the skills
 
 ```bash
-codex plugin marketplace add mukuldevbudania/skills
-codex plugin add mukuldevbudania-skills@mukuldevbudania
-```
-
-Updates itself at startup.
-
-</details>
-
-<details>
-<summary><strong>GitHub Copilot (CLI and VS Code)</strong></summary>
-
-```bash
-copilot plugin marketplace add mukuldevbudania/skills
-copilot plugin install mukuldevbudania-skills@mukuldevbudania
-```
-
-Then, once, add to `~/.copilot/settings.json`:
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "mukuldevbudania": { "source": { "source": "github", "repo": "mukuldevbudania/skills" }, "autoUpdate": true }
-  }
-}
-```
-
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mukuldevbudania/skills`. It updates daily.
-
-</details>
-
-<details>
-<summary><strong>Gemini CLI (manual updates)</strong></summary>
-
-```bash
-gemini skills install https://github.com/mukuldevbudania/skills.git --path skills/user-invoked
-gemini skills install https://github.com/mukuldevbudania/skills.git --path skills/agent-invoked
-```
-
-Re-run both commands to update.
-
-</details>
-
-<details>
-<summary><strong>Any other agent, or editable files (manual updates)</strong></summary>
-
-```bash
-npx skills@latest add mukuldevbudania/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
-```
-
-When the installer asks which skills to take, include `setup-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
-
-</details>
-
-<details>
-<summary><strong>Local symlinks</strong> (from a clone of this repo)</summary>
-
-```bash
+cd ~/Documents/github/skills   # your local clone
 scripts/link-skills.sh
 ```
 
-Links every skill into `~/.claude/skills` and `~/.agents/skills`. A `git pull` keeps them current; re-run the script after adding, removing or renaming a skill.
-
-</details>
+This symlinks every skill into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex and other Agent Skills harnesses). Because they are symlinks, an edit or a `git pull` is live immediately. Re-run the script after adding, removing or renaming a skill.
 
 ### 2. Run `/setup-skills`
 

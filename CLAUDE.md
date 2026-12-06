@@ -3,9 +3,9 @@ Skills live at `skills/<invocation>/<category>/<skill-name>/`:
 - `<invocation>` is `user-invoked/` (only the human can run it) or `agent-invoked/` (the agent can also reach for it). It must match the skill's frontmatter (see the invocation rule below).
 - `<category>` groups skills by job. User-invoked categories: `chat`, `plan`, `implement`, `write`, `setup`. Agent-invoked categories: `design`, `code`, `test`, `research`, `write`, `setup`.
 
-Every skill must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array: the plugin ships every skill.
+Every skill must have a reference in the top-level `README.md`.
 
-Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace. Every agent, Claude Code included, installs from it to get automatic updates. Run `claude plugin validate . --strict` after touching either manifest. [ADR 0002](./.agents/adr/0002-ship-as-a-claude-code-plugin.md) records why.
+Skills are installed locally, never from a marketplace: `scripts/link-skills.sh` symlinks every skill into the harness skill directories (see below). There is no plugin or marketplace manifest.
 
 Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
 
