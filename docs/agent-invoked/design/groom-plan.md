@@ -6,16 +6,16 @@ It does not ask one question at a time, and it does not ask everything at once. 
 
 ## When to reach for it
 
-Type `/groom-plan`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it on its own when a task fits. It is the only [skill](https://www.aihero.dev/ai-coding-dictionary/skill) in the grilling family that is model-invoked, so you rarely type it. Usually a skill you *did* type runs it for you.
+Type `/groom-plan`, or the agent reaches for it on its own when a task fits. It is the only skill in the grilling family that is model-invoked, so you rarely type it. Usually a skill you *did* type runs it for you.
 
 Typing `/groom-plan` directly gets you the plain interview and nothing else. Where you want something more than that:
 
 | What you have | Reach for |
 | --- | --- |
-| You aren't working in a working directory | [brainstorm](https://aihero.dev/skills-grill-me): the same [session](https://www.aihero.dev/ai-coding-dictionary/session), under a name the agent will never fire by itself |
-| You are in a working directory | [gh-sharpen-design](https://aihero.dev/skills-grill-with-docs): the same session, and it writes `GLOSSARY.md` and ADRs as it goes |
-| An effort too big to hold in one session | [wayfinder](https://aihero.dev/skills-wayfinder): it charts a map and runs grilling inside the decision tickets |
-| A question that talking cannot settle: how something should look or feel | [prototype](https://aihero.dev/skills-prototype): build the throwaway version, then come back |
+| You aren't working in a working directory | [brainstorm](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/brainstorm.md): the same session, under a name the agent will never fire by itself |
+| You are in a working directory | [gh-sharpen-design](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/gh-sharpen-design.md): the same session, and it writes `GLOSSARY.md` and ADRs as it goes |
+| An effort too big to hold in one session | [wayfinder](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/disambiguate.md): it charts a map and runs grilling inside the decision tickets |
+| A question that talking cannot settle: how something should look or feel | [prototype](https://github.com/mukuldevbudania/skills/blob/main/docs/agent-invoked/design/gh-prototype.md): build the throwaway version, then come back |
 | A skill of your own that needs an interview | Invoke `/groom-plan` from it, rather than writing another interview |
 
 ## The round, the frontier, and who decides
@@ -26,7 +26,7 @@ The **design tree** is the model of the subject: decisions with decisions hangin
 
 Inside a round, every question has a fixed format: numbered and titled behind a `❓`, then the body, then the agent's recommended answer alone on a `➡️` line. This format lets you answer a round by number ("1 yes, 2 the second option, 3 no, here's why") instead of by quoting questions back. The format has one known problem. The recommendation sometimes argues *against* the question as it was worded, so agreeing with the recommendation means answering "no" to the question. When that happens, answer the recommendation and say so.
 
-The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you. Decisions are yours, and the agent must wait for them. An agent running `groom-plan` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
+The other half of the design is the split between facts and decisions. Facts are the skill's own job. When a frontier question needs something the environment can settle, the agent dispatches a sub-agent to find out rather than asking you. Decisions are yours, and the agent must wait for them. An agent running `groom-plan` that answers its own decisions has broken the skill. The session ends when the frontier is empty. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
 
 The frontier has one limit. The agent chooses it by judgement; it does not compute it from a graph. So it can put two questions in one round and only later find that one answer should have changed the other. The only guard is to tell it. That reopens the affected branch in the next round.
 
@@ -37,8 +37,8 @@ This page covers the mechanism. The wrapper skills' pages answer the questions p
 | Question | Where it is answered |
 | --- | --- |
 | The tree, the frontier, rounds, the question format, facts vs decisions | Here |
-| How long a session should run, what to do with a question you can't answer by talking, how to avoid nodding along | [brainstorm](https://aihero.dev/skills-grill-me) |
-| What gets written to `GLOSSARY.md`, what becomes an ADR | [gh-sharpen-design](https://aihero.dev/skills-grill-with-docs) |
+| How long a session should run, what to do with a question you can't answer by talking, how to avoid nodding along | [brainstorm](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/brainstorm.md) |
+| What gets written to `GLOSSARY.md`, what becomes an ADR | [gh-sharpen-design](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/gh-sharpen-design.md) |
 
 ## Common questions
 
@@ -58,7 +58,7 @@ Into this skill. Round-based questioning shipped briefly as a separate skill, th
 This is the most common objection to rounds, and the frontier answers it. A round only contains questions that do not depend on each other, so no answer in a round can invalidate another question in that round. Your answers still change what comes after them, because the agent works out each next round from scratch. You do lose something, but less than "all questions at once" implies. See the frontier's limit above.
 
 **It ran out of questions and started building.**
-The confirmation gate exists for this. The skill is finished when you say the understanding is shared, not when the frontier empties. Weaker and faster [models](https://www.aihero.dev/ai-coding-dictionary/model) still skip the gate. Users report this most often on lower-effort or non-frontier models, which collapse "interview until shared understanding" into a couple of questions and an outline. If yours does it, the reliable fix is a line in your own `AGENTS.md` or `CLAUDE.md` telling the agent not to implement without permission.
+The confirmation gate exists for this. The skill is finished when you say the understanding is shared, not when the frontier empties. Weaker and faster models still skip the gate. Users report this most often on lower-effort or non-frontier models, which collapse "interview until shared understanding" into a couple of questions and an outline. If yours does it, the reliable fix is a line in your own `AGENTS.md` or `CLAUDE.md` telling the agent not to implement without permission.
 
 **It answered its own questions instead of asking me.**
 That is a bug in the run, and it is the reason the skill's text separates facts from decisions. It happens most when another skill runs `groom-plan` to resolve a ticket, and the agent takes that task as permission to keep moving. The same constraint is why there is no async mode. People have asked for a variant that reads a GitHub issue and posts one consolidated decision memo, and that is a different skill, because a grilling session that nobody answers has produced the agent's opinion rather than yours.
@@ -67,10 +67,10 @@ That is a bug in the run, and it is the reason the skill's text separates facts 
 No, and a cap is out of scope on purpose. Some plans need three questions and some need fifty; a fixed ceiling either truncates the hard case or feels arbitrary on the easy one. The intended control is plain language. Tell it to wrap up, or stop and accept the plan where it stands. If a session is running very long, the cause is usually that the scope was too big; break the work up and grill the pieces.
 
 **I installed `brainstorm` on its own and nothing happens.**
-`brainstorm` is a one-line skill whose whole body is "run a `/groom-plan` session", so it needs this skill installed too. The same is true of `gh-sharpen-design`, which additionally needs [gh-domain-modeling](https://aihero.dev/skills-domain-modeling). Installing the whole set avoids the problem; installing selectively means installing the primitives as well.
+`brainstorm` is a one-line skill whose whole body is "run a `/groom-plan` session", so it needs this skill installed too. The same is true of `gh-sharpen-design`, which additionally needs [gh-domain-modeling](https://github.com/mukuldevbudania/skills/blob/main/docs/agent-invoked/code/gh-domain-modeling.md). Installing the whole set avoids the problem; installing selectively means installing the primitives as well.
 
 **`gh-sharpen-design` ran, but it never loaded `groom-plan`.**
-This is a real bug, still unfixed, and users report it across [harnesses](https://www.aihero.dev/ai-coding-dictionary/harness) and models. A skill that names another skill does not reliably cause that skill to load, and `gh-sharpen-design` names two. The sign is a session that asks everything at once with no recommendations. That means the model is improvising an interview rather than running this one. Asking the agent directly whether it loaded `groom-plan` and `gh-domain-modeling` usually recovers it.
+This is a real bug, still unfixed, and users report it across harnesses and models. A skill that names another skill does not reliably cause that skill to load, and `gh-sharpen-design` names two. The sign is a session that asks everything at once with no recommendations. That means the model is improvising an interview rather than running this one. Asking the agent directly whether it loaded `groom-plan` and `gh-domain-modeling` usually recovers it.
 
 ## It's working if
 
@@ -83,4 +83,4 @@ This is a real bug, still unfixed, and users report it across [harnesses](https:
 
 ## Where it fits
 
-`groom-plan` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, kept in one place so every skill that needs an interview reaches for it instead of inventing one. [brainstorm](https://aihero.dev/skills-grill-me) and [gh-sharpen-design](https://aihero.dev/skills-grill-with-docs) are its two user-invoked front doors, and `gh-sharpen-design` is where the main build chain begins, ahead of [create-spec](https://aihero.dev/skills-to-spec). [wayfinder](https://aihero.dev/skills-wayfinder) runs it to resolve decision tickets, [triage](https://aihero.dev/skills-triage) to grill a vague report into a workable one, and [gh-refactor](https://aihero.dev/skills-improve-codebase-architecture) to walk the tree once you have picked a candidate to deepen. When you are unsure which entry point fits, [tell-me](https://aihero.dev/skills-ask-matt) routes you.
+`groom-plan` is a **primitive**, not a step you schedule: the single source of truth for the interview technique, kept in one place so every skill that needs an interview reaches for it instead of inventing one. [brainstorm](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/brainstorm.md) and [gh-sharpen-design](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/gh-sharpen-design.md) are its two user-invoked front doors, and `gh-sharpen-design` is where the main build chain begins, ahead of [create-spec](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/create-spec.md). [wayfinder](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/disambiguate.md) runs it to resolve decision tickets, [triage](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/implement/gh-triage.md) to grill a vague report into a workable one, and [gh-refactor](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/plan/gh-refactor.md) to walk the tree once you have picked a candidate to deepen. When you are unsure which entry point fits, [tell-me](https://github.com/mukuldevbudania/skills/blob/main/docs/user-invoked/chat/tell-me.md) routes you.
