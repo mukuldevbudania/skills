@@ -1,6 +1,6 @@
 # Renaming skills to dodge harness built-in commands
 
-Skill names are not changed because a harness ships a built-in command or skill with the same name (`/prototype`, `/research`, `/code-review`, and so on). Requests to rename a skill, or add an alias, to avoid a collision are out of scope.
+Skill names are not changed because a harness ships a built-in command or skill with the same name (`/gh-prototype`, `/gh-research`, `/gh-code-review`, and so on). Requests to rename a skill, or add an alias, to avoid a collision are out of scope.
 
 ## Why this is out of scope
 
@@ -12,7 +12,7 @@ The way through is namespaced invocation. The Claude Code plugin exposes every s
 
 ```
 /mattpocock-skills:research
-/mattpocock-skills:code-review
+/mattpocock-skills:gh-code-review
 ```
 
 If you installed with skills.sh, the files are yours: rename the folder and the `name:` field in your copy.
@@ -21,8 +21,8 @@ If a harness gives you no way to reach a namespaced or renamed skill at all, rep
 
 ## Prior requests
 
-- #423: "/code-review shadows Claude Code own review skill"
-- #483: "/code-review name clash with Claude Code built-in"
-- #857: "Rename the research skill to avoid conflict with Copilot's built-in /research command"
-- #1019: "Shorthand `/prototype` conflicts with hidden new Claude Code built-in skill `/prototype`"
+- #423: "/gh-code-review shadows Claude Code own review skill"
+- #483: "/gh-code-review name clash with Claude Code built-in"
+- #857: "Rename the research skill to avoid conflict with Copilot's built-in /gh-research command"
+- #1019: "Shorthand `/gh-prototype` conflicts with hidden new Claude Code built-in skill `/gh-prototype`"
 - #1037: "Skill name overlap with devin cli inbuilt commands"

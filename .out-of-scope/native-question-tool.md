@@ -1,6 +1,6 @@
 # Grilling through the harness's native question tool
 
-Grilling sessions (`/grilling`, `/grill-me`, `/grill-with-docs`, and grilling inside other skills) ask their questions as plain chat text. Requests to route them through a harness's built-in question UI (Claude Code's `AskUserQuestion`, a host "question tool", a structured or batched questionnaire mode) are out of scope.
+Grilling sessions (`/groom-plan`, `/brainstorm`, `/gh-sharpen-design`, and grilling inside other skills) ask their questions as plain chat text. Requests to route them through a harness's built-in question UI (Claude Code's `AskUserQuestion`, a host "question tool", a structured or batched questionnaire mode) are out of scope.
 
 ## Why this is out of scope
 
@@ -12,7 +12,7 @@ If you prefer your harness's question tool, say so in your own `CLAUDE.md` / `AG
 
 ## Prior requests
 
-- #19: "grill-me: not always using the question tool"
+- #19: "brainstorm: not always using the question tool"
 - #643: "Proposal: Use AskQuestion for structured input during grilling sessions"
 - #840: "Use host's question tool for grilling sessions"
 - #1107: "Grilling doesn't use Agent's native QA tool OOTB"

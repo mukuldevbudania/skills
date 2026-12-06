@@ -1,6 +1,6 @@
 # Changes to `misc/` skills
 
-The skills under `skills/misc/` (`git-guardrails-claude-code`, `migrate-to-shoehorn`, `scaffold-exercises`, `setup-pre-commit`, and anything else that lands there) are frozen. Bug reports, feature requests and PRs against them are closed.
+The skills under `skills/misc/` (`gh-guardrails-cc`, `migrate-to-shoehorn`, `scaffold-exercises`, `gh-setup-pre-commit`, and anything else that lands there) are frozen. Bug reports, feature requests and PRs against them are closed.
 
 ## Why this is out of scope
 
@@ -12,7 +12,7 @@ If a `misc/` skill is promoted back into `engineering/` or `productivity/` later
 
 ## Prior requests
 
-- #14: "Potential typo in setup-pre-commit/SKILL.md"
+- #14: "Potential typo in gh-setup-pre-commit/SKILL.md"
 - #301: "`block-dangerous-git.sh` is bypassed by any git global option (e.g. `git -C <dir> push`)"
-- #465: "git-guardrails-claude-code documentation is missing benefits over built in Claude code deny rules"
-- #898: "git-guardrails-claude-code: hook fails open without jq and misses common git spellings"
+- #465: "gh-guardrails-cc documentation is missing benefits over built in Claude code deny rules"
+- #898: "gh-guardrails-cc: hook fails open without jq and misses common git spellings"
